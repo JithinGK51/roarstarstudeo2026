@@ -1,0 +1,14 @@
+/* ═══════════════════════════════════════════════════════════
+   UNIVERSE LIVING COSMOS BACKGROUND SYSTEM
+   ═══════════════════════════════════════════════════════════ */
+
+#universe-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    pointer-events: none;
+    background: #1A0308; /* Deep crimson — replaces near-black #0C0B12 */
+}

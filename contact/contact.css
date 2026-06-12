@@ -1,0 +1,401 @@
+@import url('../theme/theme.css');
+
+:root {
+    --gold: var(--primary-gold);
+    --gold-glow: var(--gold-glow);
+    --dark-bg: var(--bg-dark);
+    --card-bg: rgba(10, 8, 15, 0.85);
+    --cinzel: var(--font-heading);
+    --outfit: var(--font-body);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: white;
+    font-family: var(--outfit);
+    overflow-x: hidden;
+}
+
+/* =======================================================
+   MAIN LAYOUT & BACKGROUND
+======================================================= */
+.contact-main {
+    min-height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.01), rgba(0, 0, 0, 0.01)), url('bg-contact.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 100px; /* Space for navbar */
+}
+
+.contact-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    flex: 1;
+}
+
+/* =======================================================
+   LEFT SIDE - INFO PANEL
+======================================================= */
+.contact-info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.sacred-badge {
+    align-self: flex-start;
+    padding: 6px 16px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: var(--cinzel);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    border-radius: 4px;
+    background: rgba(255, 204, 51, 0.05);
+}
+
+.divine-heading {
+    font-family: var(--cinzel);
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 0.05em;
+}
+
+.gold-text {
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(255, 204, 51, 0.3);
+}
+
+.divine-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+    max-width: 500px;
+}
+
+.sacred-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 200px;
+}
+
+.sacred-divider.left-aligned {
+    justify-content: flex-start;
+}
+
+.sacred-divider .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.sacred-divider .diamond {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 10px var(--gold);
+}
+
+/* Contact Items */
+.contact-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.contact-item {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.icon-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    background: rgba(255, 204, 51, 0.05);
+    box-shadow: 0 0 15px rgba(255, 204, 51, 0.1);
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover .icon-circle {
+    background: var(--gold);
+    color: black;
+    box-shadow: 0 0 20px var(--gold);
+}
+
+.item-details h3 {
+    font-family: var(--cinzel);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+
+.item-details p {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.4;
+}
+
+.item-details .label {
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.item-details a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.item-details a:hover {
+    color: var(--gold);
+}
+
+/* =======================================================
+   RIGHT SIDE - FORM PANEL
+======================================================= */
+.contact-form-panel {
+    display: flex;
+    justify-content: center;
+}
+
+.form-frame {
+    width: 100%;
+    max-width: 550px;
+    background: rgba(5, 3, 8, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 204, 51, 0.2);
+    border-radius: 8px;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Glowing corners for the frame */
+.form-frame::before, .form-frame::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--gold);
+    opacity: 0.5;
+}
+
+.form-frame::before {
+    top: -2px;
+    left: -2px;
+    border-right: 0;
+    border-bottom: 0;
+}
+
+.form-frame::after {
+    bottom: -2px;
+    right: -2px;
+    border-left: 0;
+    border-top: 0;
+}
+
+.sacred-symbol {
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 10px rgba(255, 204, 51, 0.5));
+}
+
+.form-title {
+    font-family: var(--cinzel);
+    font-size: 1.8rem;
+    letter-spacing: 0.1em;
+    color: white;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.form-subtitle {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    margin-bottom: 40px;
+    max-width: 400px;
+}
+
+.actual-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    padding: 15px;
+    color: white;
+    font-family: var(--outfit);
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+    background: rgba(255, 204, 51, 0.02);
+    box-shadow: 0 0 10px rgba(255, 204, 51, 0.1);
+}
+
+.form-group textarea {
+    height: 150px;
+    resize: none;
+}
+
+.divine-submit-btn {
+    margin-top: 10px;
+    padding: 16px;
+    background: linear-gradient(to right, #b38728, #fbf5b7, #b38728);
+    border: none;
+    border-radius: 4px;
+    color: #000;
+    font-family: var(--cinzel);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.divine-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(255, 204, 51, 0.3);
+}
+
+.divine-submit-btn:active {
+    transform: translateY(0);
+}
+
+/* =======================================================
+   BOTTOM FEATURES BAR
+======================================================= */
+.features-bar {
+    background: rgba(5, 3, 8, 0.9);
+    border-top: 1px solid rgba(255, 204, 51, 0.1);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 30px 5%;
+    gap: 30px;
+}
+
+.feature-item {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-icon {
+    color: var(--gold);
+    filter: drop-shadow(0 0 5px rgba(255, 204, 51, 0.3));
+}
+
+.feature-text h4 {
+    font-family: var(--cinzel);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: white;
+    margin-bottom: 2px;
+}
+
+.feature-text p {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* =======================================================
+   RESPONSIVE
+======================================================= */
+@media (max-width: 1024px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+    
+    .contact-info-panel {
+        text-align: center;
+        align-items: center;
+    }
+    
+    .sacred-divider.left-aligned {
+        justify-content: center;
+    }
+    
+    .divine-subtitle {
+        max-width: 100%;
+    }
+    
+    .contact-items-list {
+        align-items: center;
+    }
+    
+    .features-bar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .features-bar {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .feature-item {
+        justify-content: flex-start;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    
+    .form-frame {
+        padding: 30px 20px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}

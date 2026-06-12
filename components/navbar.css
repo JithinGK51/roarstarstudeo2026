@@ -1,0 +1,265 @@
+/* ═══════════════════════════════════════════════════════════
+   NAVBAR — Premium Transparent Edge-to-Edge OTT Header
+   ═══════════════════════════════════════════════════════════ */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    /* Dynamic tints — updated by navbar-theme.js while scrolling */
+    --nav-tint-r: 118;
+    --nav-tint-g: 28;
+    --nav-tint-b: 56;
+    --nav-tint-a-top: 0.12;
+    --nav-tint-a-scrolled: 0.52;
+    background: rgba(var(--nav-tint-r), var(--nav-tint-g), var(--nav-tint-b), var(--nav-tint-a-top));
+    border: none;
+    border-bottom: 1px solid transparent;
+    box-shadow: none;
+    overflow: hidden;
+    transition:
+        padding 0.4s ease,
+        background 0.55s ease,
+        border-color 0.55s ease,
+        box-shadow 0.55s ease;
+}
+
+.navbar::before,
+.navbar::after {
+    display: none;
+}
+
+/* Scrolled state: frosted glass tinted to active section */
+.navbar.scrolled {
+    background: rgba(var(--nav-tint-r), var(--nav-tint-g), var(--nav-tint-b), var(--nav-tint-a-scrolled));
+    border-bottom: 1px solid rgba(255, 203, 158, 0.18);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 18px 64px rgba(0, 0, 0, 0.28);
+}
+
+.navbar.nav-theme-light.scrolled {
+    border-bottom-color: rgba(212, 175, 55, 0.35);
+    box-shadow: 0 12px 40px rgba(80, 60, 30, 0.12);
+}
+
+.navbar.scrolled::before,
+.navbar.scrolled::after {
+    display: none;
+}
+
+.nav-container {
+    width: 100%;
+    height: var(--navbar-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+    transition: height 0.4s ease;
+}
+
+.navbar.scrolled .nav-container {
+    height: 72px;
+    /* slightly slim down on scroll for a modern feel */
+}
+
+/* ── Logo ──────────────────────────────────────────────── */
+.nav-logo-section {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.studio-logo-text {
+    font-family: var(--font-heading) !important;
+    font-size: clamp(1rem, 2.5vw, 1.3rem) !important;
+    font-weight: 700 !important;
+    color: #FFD23F !important; /* Fallback light gold matching echo beyond text */
+    text-decoration: none !important;
+    letter-spacing: 3px !important;
+    text-transform: uppercase !important;
+    display: inline-block !important; /* Forces block display for perfect clipping */
+    transition: none !important;
+    background: linear-gradient(to bottom, #FFFFFF 0%, #FFF3A8 25%, #FFD23F 60%, #E59F1C 100%) !important; /* Exact Echo Beyond Divine Gold Gradient */
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: none !important;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 14px rgba(255, 210, 63, 0.85)) !important; /* Exact Echo Beyond glow shadow */
+}
+
+/* ── Nav Links ─────────────────────────────────────────── */
+.nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    margin-left: auto;
+    /* Push combined group of links to the center/right of the header */
+}
+
+.nav-link {
+    color: rgba(245, 241, 238, 0.85);
+    /* subtle white-mist text */
+    text-decoration: none;
+    font-family: var(--font-minimal);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    position: relative;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent !important;
+    transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+    background: transparent !important;
+    transform: translateY(-1px);
+}
+
+.nav-link.active {
+    color: var(--royal-gold);
+    font-weight: 500;
+    background: rgba(255, 224, 203, 0.28) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.16);
+    text-shadow: 0 0 10px rgba(212, 162, 76, 0.35);
+}
+
+/* Dynamic Lotus and Glow styling */
+.lotus-icon {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 4px var(--primary-gold));
+}
+
+.link-glow {
+    display: none;
+    /* Removed for clean minimalistic layout */
+}
+
+/* ── Krishna Character — Removed for minimalist transparent layout ── */
+.nav-character-wrapper {
+    display: none;
+}
+
+/* ── Mobile Toggle ─────────────────────────────────────── */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    z-index: 1001;
+    margin-left: auto;
+}
+
+.menu-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.15));
+}
+
+/* ── Mobile Menu ───────────────────────────────────────── */
+.mobile-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% - 10px);
+    right: 30px;
+    width: 200px;
+    background: rgba(var(--nav-tint-r), var(--nav-tint-g), var(--nav-tint-b), 0.94);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background 0.55s ease;
+    border-radius: 14px;
+    padding: 16px;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: var(--soft-shadow);
+    z-index: 1000;
+}
+
+.mobile-menu.open {
+    display: flex;
+}
+
+.mobile-menu .nav-link {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    width: 100%;
+}
+
+.mobile-menu .nav-link.active::after {
+    display: none;
+    /* Hide standard active border on mobile */
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 1200px) {
+    .navbar {
+        padding: 0 40px;
+    }
+
+    .navbar.scrolled {
+        padding: 0 40px;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .nav-link {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 992px) {
+    .navbar {
+        padding: 0 30px;
+    }
+
+    .navbar.scrolled {
+        padding: 0 30px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-logo-section {
+        flex: 1;
+        justify-content: flex-start;
+    }
+
+    .brand-logo {
+        height: 44px;
+    }
+
+    .nav-container {
+        height: 72px;
+    }
+}

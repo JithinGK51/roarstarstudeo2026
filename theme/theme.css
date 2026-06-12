@@ -1,0 +1,118 @@
+/* 
+   ==================================================
+   HAVER WEBSITE DESIGN SYSTEM - CENTRAL THEME FILE
+   ==================================================
+   Centralized Design System tokens based on the Haver Premium OTT UI standard.
+   Controls typography sizes, brand gradients, button specifications, 
+   glassmorphism, and cosmic alignments globally across all screens.
+*/
+
+/* --- GOOGLE FONTS INJECTION --- */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* --- 1. PRIMARY COLORS --- */
+    --cosmic-crimson: #B3162C;
+    --divine-red: #D62A3A;
+    --royal-gold: #D4A24C;
+    --krishna-blue: #6E82B8;
+    --deep-space-black: #0C0B12;
+
+    /* --- 2. SECONDARY COLORS --- */
+    --burgundy-smoke: #5B1E2A;
+    --dark-plum: #24151B;
+    --cosmic-maroon: #701726;
+    --soft-mist-white: #ECE7E3;
+    --warm-bronze: #A56B45;
+
+    /* --- 3. BACKGROUND COLORS FOR OTHER SECTIONS --- */
+    --bg-dark: var(--deep-space-black);
+    --hero-gradient: linear-gradient(135deg, #B3162C 0%, #701726 45%, #0C0B12 100%);
+    --about-bg: linear-gradient(180deg, #0C0B12 0%, #18090E 100%);
+    --featured-movies-bg: #0C0B12;
+    --category-bg: linear-gradient(180deg, #18090E 0%, #0C0B12 100%);
+    --footer-bg: #09080D;
+
+    /* --- 4. TEXT COLORS --- */
+    --primary-text: #FFFFFF;
+    --secondary-text: #F3EFEA;
+    --muted-text: #BCAEAA;
+    --gold-accent-text: #FFD700;
+
+    /* --- CENTRAL INHERITANCE SYSTEM MAPS (TO ALIGN EXISTING CLASS VARIABLE REFERENCES) --- */
+    --primary-gold: var(--royal-gold);
+    --secondary-gold: var(--warm-bronze);
+    --accent-pink: var(--cosmic-crimson);
+    --bg-gradient: var(--hero-gradient);
+    --nav-glass: rgba(255, 255, 255, 0.05);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --gold-glow: rgba(212, 162, 76, 0.25);
+    --borders: rgba(255, 255, 255, 0.08);
+
+    /* --- 5. TYPOGRAPHY SYSTEM (HAVER STYLE) --- */
+    --font-heading: "Cinzel", serif;
+    --font-section-heading: "Cormorant Garamond", serif;
+    --font-body: "Poppins", sans-serif;
+    --font-minimal: "Inter", sans-serif;
+
+    /* --- 6. FONT SIZE SYSTEM --- */
+    --font-size-hero: 92px;
+    --font-weight-hero: 700;
+    --letter-spacing-hero: 2px;
+    --line-height-hero: 1;
+
+    --font-size-hero-subtitle: 30px;
+    --font-weight-hero-subtitle: 500;
+    --letter-spacing-hero-subtitle: 5px;
+
+    --font-size-navbar: 16px;
+    --font-weight-navbar: 400;
+
+    --font-size-section-titles: 48px;
+    --font-weight-section-titles: 600;
+
+    --font-size-card-titles: 22px;
+    --font-weight-card-titles: 600;
+
+    --font-size-body: 16px;
+    --line-height-body: 1.9;
+    --font-weight-body: 400;
+
+    --font-size-small-labels: 13px;
+    --letter-spacing-small-labels: 1px;
+
+    /* Scalable viewport adaptations */
+    --font-size-hero-title: clamp(2.5rem, 8vw, 92px);
+    --font-size-sub-title: clamp(1.1rem, 2.5vw, 30px);
+    --font-size-body-text: var(--font-size-body);
+
+    /* --- 7. BUTTON STYLES --- */
+    --btn-primary-bg: linear-gradient(135deg, #D62A3A, #8F1324);
+    --btn-primary-color: #ffffff;
+    --btn-primary-radius: 8px; /* Rectangular slightly rounded modern shapes like in the reference image */
+    --btn-primary-padding: 14px 32px;
+    --btn-primary-font-size: 15px;
+    --btn-primary-weight: 600;
+    --btn-primary-shadow: 0 8px 25px rgba(182, 22, 44, 0.45);
+
+    --btn-secondary-bg: rgba(255, 255, 255, 0.06);
+    --btn-secondary-border: 1px solid rgba(255, 255, 255, 0.25); /* High-contrast white glass borders from reference image */
+    --btn-secondary-backdrop: blur(14px);
+
+    /* --- 8. GLASSMORPHISM STYLE --- */
+    --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%); /* Gorgeous 3D glassmorphism backplate */
+    --glass-blur: blur(24px);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.07);
+
+    /* --- 9. SHADOW SYSTEM --- */
+    --soft-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    --premium-glow: 0 0 40px rgba(212, 162, 76, 0.25);
+
+    /* --- 10. SPACING SYSTEM --- */
+    --section-padding: 120px;
+    --card-gap: 24px;
+    --button-gap: 16px;
+    --navbar-height: 80px; /* Modern slightly slimmer navbar height */
+    --border-radius: 20px;
+}
+

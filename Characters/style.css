@@ -1,0 +1,1013 @@
+@import url('../theme/theme.css');
+
+:root {
+    --gold: var(--primary-gold);
+    --gold-glow: var(--gold-glow);
+    --dark-bg: var(--bg-dark);
+    --card-bg: rgba(12, 9, 15, 0.4);
+    --cinzel: var(--font-heading);
+    --outfit: var(--font-body);
+    
+    /* Divine Auras */
+    --krishna-glow: rgba(0, 180, 255, 0.35);
+    --narsimha-glow: rgba(255, 215, 0, 0.35);
+    --hanuman-glow: rgba(255, 90, 0, 0.35);
+    --kalki-glow: rgba(200, 200, 255, 0.35);
+    --parashurama-glow: rgba(212, 162, 76, 0.35);
+    --durga-glow: rgba(255, 60, 60, 0.35);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+html.modal-open, body.modal-open {
+    overflow: hidden !important;
+    height: 100vh !important;
+}
+
+body {
+    background: radial-gradient(ellipse at top center, #1b1224 0%, #0b0812 50%, var(--dark-bg) 100%);
+    background-attachment: fixed;
+    color: white;
+    font-family: var(--outfit);
+}
+
+::-webkit-scrollbar { display: none; }
+* { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* =======================================================
+   DIVINE COSMOS BACKGROUND
+======================================================= */
+.divine-cosmos-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 0%, rgba(255, 204, 51, 0.05) 0%, transparent 60%);
+    overflow: hidden;
+}
+
+#divine-particles {
+    position: absolute;
+    inset: 0;
+    opacity: 0.6;
+}
+
+.divine-clouds {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(255, 204, 51, 0.08) 0%, transparent 50%);
+    filter: blur(60px);
+    mix-blend-mode: screen;
+}
+
+.celestial-rays {
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150vw;
+    height: 100vh;
+    background: conic-gradient(from 180deg at 50% 0%, transparent 0%, rgba(255,204,51,0.03) 45%, rgba(255,204,51,0.08) 50%, rgba(255,204,51,0.03) 55%, transparent 100%);
+    animation: slow-rotate 40s linear infinite;
+    transform-origin: top center;
+    mix-blend-mode: screen;
+}
+
+@keyframes slow-rotate {
+    0% { transform: translateX(-50%) rotate(-5deg); }
+    50% { transform: translateX(-50%) rotate(5deg); }
+    100% { transform: translateX(-50%) rotate(-5deg); }
+}
+
+/* =======================================================
+   HERO ENTRANCE EXPERIENCE
+======================================================= */
+.characters-hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+    padding: 140px 0 80px;
+    overflow: hidden;
+}
+
+.characters-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('assect/hero.png');
+    background-size: cover;
+    background-position: center 15%;
+    background-repeat: no-repeat;
+    /* Brightness, contrast, and saturation adjustments to ensure the bg pops and isn't dull/dark */
+    filter: brightness(1.2) contrast(1.1) saturate(1.3);
+    z-index: -2;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    /* Ultra-subtle 1% black overlay to let Krishna and Narasimha display at absolute full brightness */
+    background: rgba(0, 0, 0, 0.01);
+    z-index: -1;
+}
+
+#sanskrit-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.sacred-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    font-family: var(--cinzel);
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.ornament {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.divine-title {
+    font-family: var(--cinzel);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.1em;
+    margin-bottom: 25px;
+    color: white;
+    text-shadow: 0 0 50px rgba(255, 204, 51, 0.6), 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.gold-shimmer {
+    background: linear-gradient(to right, #fff 0%, #ffdf73 30%, var(--gold) 50%, #ffdf73 70%, #fff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-size: 200% auto;
+    animation: shimmer 5s linear infinite;
+}
+
+@keyframes shimmer {
+    to { background-position: 200% center; }
+}
+
+.divine-subtitle {
+    font-family: var(--outfit);
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+}
+
+.sacred-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 200px;
+    margin: 0 auto;
+}
+
+.sacred-divider.left-aligned {
+    margin: 0;
+    width: 150px;
+}
+
+.sacred-divider .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-glow), transparent);
+}
+
+.sacred-divider .diamond {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 10px var(--gold);
+}
+
+/* =======================================================
+   CATEGORY FILTERS SYSTEM
+======================================================= */
+.divine-filters {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 45px;
+    position: relative;
+    z-index: 5;
+}
+
+.filter-btn {
+    background: rgba(12, 9, 15, 0.6);
+    border: 1px solid rgba(212, 162, 76, 0.35);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-family: var(--cinzel);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.filter-btn .filter-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    transition: transform 0.4s ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--gold);
+    color: white;
+    box-shadow: 0 0 15px rgba(212, 162, 76, 0.25);
+    transform: translateY(-2px);
+}
+
+.filter-btn:hover .filter-icon {
+    transform: scale(1.15) rotate(5deg);
+}
+
+.filter-btn.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #0c090f;
+    font-weight: 700;
+    box-shadow: 0 0 25px rgba(212, 162, 76, 0.5);
+    transform: translateY(-2px);
+}
+
+.filter-btn.active .filter-icon {
+    color: #0c090f;
+}
+
+/* =======================================================
+   SACRED SCRIPTURE CARDS (DIVINE COMPOSITE CARDS)
+======================================================= */
+.gallery-section {
+    padding: 80px 0 120px;
+    position: relative;
+    z-index: 10;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+    gap: 60px 40px;
+}
+
+/* Composite dual-panel card container */
+.divine-composite-card {
+    display: flex;
+    align-items: center;
+    position: relative;
+    gap: 0;
+    perspective: 2000px; /* Enable 3D depth */
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* 1. Character card main */
+.main-char-card {
+    flex: 1.1;
+    height: 600px;
+    z-index: 2;
+    position: relative;
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 1px;
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.8s ease;
+}
+
+.panel-border-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    background: linear-gradient(180deg, rgba(255, 204, 51, 0.6) 0%, rgba(255, 204, 51, 0.1) 100%);
+    opacity: 0.6;
+    transition: all 0.8s ease;
+}
+
+.divine-composite-card:hover .main-char-card {
+    transform: translateZ(30px) rotateY(4deg);
+    box-shadow: 0 20px 45px rgba(255, 204, 51, 0.15);
+}
+
+.divine-composite-card:hover .main-char-card .panel-border-glow {
+    opacity: 1;
+    box-shadow: 0 0 40px rgba(255, 204, 51, 0.4), inset 0 0 20px rgba(255, 204, 51, 0.2);
+}
+
+.panel-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.6);
+}
+
+/* Star Badge */
+.card-star-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 32px;
+    height: 32px;
+    background: rgba(12, 9, 15, 0.8);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    z-index: 10;
+    box-shadow: 0 0 15px rgba(212, 162, 76, 0.5), inset 0 0 8px rgba(212, 162, 76, 0.3);
+    transition: all 0.3s ease;
+}
+
+.divine-composite-card:hover .card-star-badge {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 0 25px var(--gold);
+}
+
+/* Card Connector Overlap */
+.card-connector {
+    position: absolute;
+    left: 55%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.connector-circle {
+    width: 44px;
+    height: 44px;
+    background: #0c090f;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    box-shadow: 0 0 15px rgba(255, 204, 51, 0.4), inset 0 0 10px rgba(255, 204, 51, 0.2);
+    transition: all 0.5s ease;
+}
+
+.card-connector:hover .connector-circle {
+    transform: rotate(180deg) scale(1.15);
+    background: var(--gold);
+    color: #0c090f;
+    box-shadow: 0 0 30px var(--gold);
+}
+
+/* 2. Artists worked card */
+.artists-card {
+    flex: 0.9;
+    height: 560px;
+    z-index: 1;
+    transform: rotateY(-10deg) translateX(-15px) scale(0.96);
+    transform-origin: left center;
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.8s ease, z-index 0.8s;
+    box-shadow: -15px 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+.divine-composite-card:hover .artists-card {
+    transform: rotateY(0deg) translateX(0px) scale(1) translateZ(15px);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+    z-index: 3;
+}
+
+.artists-content {
+    position: absolute;
+    inset: 0;
+    padding: 35px 25px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(12, 9, 15, 0.2) 0%, rgba(12, 9, 15, 0.95) 100%);
+}
+
+.artists-header {
+    font-family: var(--cinzel);
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    margin-bottom: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.artists-header::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.artists-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.artist-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 4px;
+    border-left: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.artist-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-left-color: var(--gold);
+    transform: translateX(5px);
+}
+
+.artist-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid rgba(212, 162, 76, 0.5);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+.artist-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.artist-name {
+    font-family: var(--outfit);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: white;
+}
+
+.artist-role {
+    font-family: var(--outfit);
+    font-size: 0.72rem;
+    color: rgba(212, 162, 76, 0.7);
+    font-weight: 300;
+}
+
+.view-artwork-btn {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid rgba(212, 162, 76, 0.4);
+    color: var(--gold);
+    font-family: var(--cinzel);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.view-artwork-btn svg {
+    transition: transform 0.4s ease;
+}
+
+.view-artwork-btn:hover {
+    background: var(--gold);
+    color: #0c090f;
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(212, 162, 76, 0.4);
+}
+
+.view-artwork-btn:hover svg {
+    transform: scale(1.15);
+}
+
+/* Base Image Setup */
+.image-wrapper {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+.char-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 10%;
+    transition: transform 3s cubic-bezier(0.1, 0.5, 0.1, 1), filter 1s ease;
+    filter: brightness(0.95) saturate(1.1) contrast(1.05);
+}
+
+.divine-composite-card:hover .char-img {
+    transform: scale(1.08);
+    filter: brightness(1.15) saturate(1.25) contrast(1.1);
+}
+
+.sacred-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 20%, rgba(6, 4, 10, 0.95) 100%);
+    z-index: 3;
+}
+
+/* Info Content */
+.panel-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 35px 25px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+}
+
+.char-meta {
+    font-family: var(--cinzel);
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    margin-bottom: 10px;
+}
+
+.char-name {
+    font-family: var(--cinzel);
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+    color: white;
+    text-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+
+.char-desc {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+/* =======================================================
+   DIVINE AURAS & PARTICLES
+======================================================= */
+.divine-aura {
+    position: absolute;
+    inset: -50%;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    mix-blend-mode: screen;
+    filter: blur(40px);
+}
+
+.divine-composite-card:hover .divine-aura {
+    opacity: 1;
+}
+
+.aura-krishna { background: radial-gradient(circle at center, var(--krishna-glow) 0%, transparent 60%); }
+.aura-narsimha { background: radial-gradient(circle at center, var(--narsimha-glow) 0%, transparent 60%); }
+.aura-hanuman { background: radial-gradient(circle at center, var(--hanuman-glow) 0%, transparent 60%); }
+.aura-kalki { background: radial-gradient(circle at center, var(--kalki-glow) 0%, transparent 60%); }
+.aura-parashurama { background: radial-gradient(circle at center, var(--parashurama-glow) 0%, transparent 60%); }
+.aura-durga { background: radial-gradient(circle at center, var(--durga-glow) 0%, transparent 60%); }
+
+.aura-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* =======================================================
+   NEWSLETTER / STAY CONNECTED BANNER
+======================================================= */
+.newsletter-section {
+    padding: 80px 0;
+    position: relative;
+    z-index: 10;
+    background: linear-gradient(180deg, transparent, rgba(12, 9, 15, 0.4));
+}
+
+.newsletter-card {
+    background: linear-gradient(135deg, rgba(20, 15, 25, 0.65) 0%, rgba(12, 9, 15, 0.85) 100%);
+    border: 1px solid rgba(212, 162, 76, 0.25);
+    border-radius: 6px;
+    padding: 40px 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5), inset 0 0 20px rgba(212, 162, 76, 0.05);
+}
+
+.newsletter-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    flex: 1.2;
+}
+
+.quote-icon {
+    font-family: var(--cinzel);
+    font-size: 3.5rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-top: -15px;
+    opacity: 0.8;
+    text-shadow: 0 0 10px rgba(212, 162, 76, 0.3);
+}
+
+.newsletter-text {
+    font-family: var(--outfit);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 300;
+}
+
+.newsletter-right {
+    flex: 0.8;
+    width: 100%;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.newsletter-input {
+    flex: 1;
+    padding: 14px 20px;
+    background: rgba(12, 9, 15, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    color: white;
+    font-family: var(--outfit);
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.newsletter-input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 10px rgba(212, 162, 76, 0.2);
+}
+
+.newsletter-btn {
+    padding: 14px 28px;
+    background: #5d0f19; /* Deep rich burgundy button style */
+    border: 1px solid #7c1322;
+    color: white;
+    font-family: var(--cinzel);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(93, 15, 25, 0.4);
+}
+
+.newsletter-btn:hover {
+    background: #801221;
+    border-color: #a81c2f;
+    box-shadow: 0 0 25px rgba(128, 18, 33, 0.6);
+    transform: translateY(-2px);
+}
+
+/* =======================================================
+   SCRIPTURE MODAL (DIVINE EXPANSION)
+======================================================= */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 2, 5, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.modal-close {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    z-index: 10;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.modal-close:hover {
+    color: var(--gold);
+    transform: rotate(90deg);
+}
+
+.modal-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1400px;
+    height: 80vh;
+    display: flex;
+    padding: 0 40px;
+    gap: 60px;
+}
+
+.modal-image-col {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-image-wrapper {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-divine-glow {
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: screen;
+    filter: blur(60px);
+    z-index: 1;
+}
+
+#modal-img {
+    position: relative;
+    z-index: 2;
+    height: 90%;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 30px rgba(0,0,0,0.8));
+}
+
+.modal-content-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.modal-meta {
+    font-family: var(--cinzel);
+    font-size: 0.9rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    margin-bottom: 20px;
+}
+
+.modal-title {
+    font-family: var(--cinzel);
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.modal-desc {
+    font-family: var(--outfit);
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.8;
+    margin: 30px 0 40px;
+    max-width: 600px;
+    font-weight: 300;
+}
+
+.modal-stats {
+    display: flex;
+    gap: 40px;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.4);
+}
+
+.stat-value {
+    font-family: var(--cinzel);
+    font-size: 1.2rem;
+    color: white;
+}
+
+/* =======================================================
+   MOBILE RESPONSIVE
+======================================================= */
+@media (max-width: 1200px) {
+    .character-grid {
+        grid-template-columns: 1fr;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    .divine-composite-card {
+        flex-direction: column;
+        height: auto;
+        gap: 15px;
+    }
+    
+    .main-char-card {
+        width: 100%;
+        height: 520px;
+        flex: none;
+    }
+    
+    .artists-card {
+        width: 100%;
+        height: auto;
+        flex: none;
+        transform: none !important;
+        box-shadow: none;
+    }
+    
+    .artists-content {
+        position: relative;
+        padding: 30px 20px;
+        height: auto;
+        background: rgba(12, 9, 15, 0.8);
+    }
+    
+    .artists-list {
+        margin-top: 15px;
+        margin-bottom: 25px;
+    }
+    
+    .card-connector {
+        display: none;
+    }
+    
+    .newsletter-card {
+        flex-direction: column;
+        padding: 40px 30px;
+        gap: 35px;
+    }
+    
+    .newsletter-right {
+        width: 100%;
+    }
+}
+
+@media (max-width: 1024px) {
+    .modal-overlay {
+        align-items: flex-start;
+        overflow-y: auto;
+        padding: 30px 15px;
+    }
+    .modal-container {
+        flex-direction: column;
+        height: auto;
+        padding: 20px 0;
+        gap: 30px;
+    }
+    .modal-image-col {
+        height: 40vh;
+    }
+    .modal-title {
+        font-size: 2.5rem;
+    }
+    #modal-img {
+        max-height: 40vh;
+        max-width: 100%;
+        height: auto;
+        width: auto;
+        object-fit: contain;
+    }
+    .modal-close {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1010;
+        background: rgba(12, 9, 15, 0.5);
+        border-radius: 50%;
+        padding: 6px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .divine-title {
+        font-size: 2.5rem;
+    }
+    .characters-hero {
+        padding-top: 120px;
+        min-height: 60vh;
+    }
+    .container {
+        padding: 0 20px;
+    }
+    .main-char-card {
+        height: 460px;
+    }
+    .newsletter-form {
+        flex-direction: column;
+    }
+    .newsletter-btn {
+        width: 100%;
+    }
+}

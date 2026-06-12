@@ -1,0 +1,514 @@
+/* ==================================================
+   ROARSTAR DIVINE FOOTER - LUXURY CINEMATIC EDITORIAL
+   ================================================== */
+
+.footer-section {
+    position: relative !important;
+    overflow: hidden !important;
+    padding: 58px 20px 26px !important; /* Reduced padding by 20% x2 */
+    background: linear-gradient(135deg, #faf6ee 0%, #f5efe3 40%, #efe4d2 100%) !important;
+    border-top: 2px solid rgba(212, 175, 55, 0.35) !important;
+    font-family: var(--font-body);
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+.footer-section,
+.footer-section * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+.footer-section .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    margin-bottom: 38px !important; /* Reduced by 20% x2 */
+}
+
+.footer-brand .footer-logo {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* LOGO SVG GOLD AND BLACK COLOR */
+.footer-brand .footer-logo svg {
+    width: 42px;
+    height: 42px;
+    color: #d4af37 !important; /* Gold stroke */
+}
+
+/* STUDIO LOGO TEXT - BRAND GRADIENT SYSTEM */
+.footer-brand .studio-name {
+    font-family: 'Cinzel', serif !important;
+    font-weight: 700 !important;
+    letter-spacing: 3px !important;
+    background: linear-gradient(
+        135deg,
+        #8c5d12,
+        #d4af37,
+        #f5d97b
+    ) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem) !important;
+    display: inline-block !important;
+}
+
+/* FOOTER BRAND TEXT DESCRIPTION */
+.footer-brand p {
+    color: #2d2418 !important;
+    font-size: 16px !important;
+    line-height: 1.9 !important;
+    max-width: 280px;
+    margin-top: 15px;
+}
+
+/* TITLES / COLUMN HEADINGS */
+.footer-column h4 {
+    color: #9b6a16 !important;
+    font-size: 20px !important;
+    font-family: 'Cinzel', serif !important;
+    letter-spacing: 2px !important;
+    margin-bottom: 24px !important;
+    position: relative !important;
+    text-transform: uppercase;
+    font-weight: 700 !important;
+}
+
+/* GOLD UNDERLINE */
+.footer-column h4::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    bottom: -10px !important;
+    width: 70px !important;
+    height: 2px !important;
+    background: linear-gradient(
+        90deg,
+        #d4af37,
+        transparent
+    ) !important;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+.footer-column ul li {
+    margin-bottom: 14px;
+}
+
+/* FOOTER LINKS */
+.footer-column ul li a {
+    color: #2d2418 !important;
+    font-size: 16px !important;
+    line-height: 1.9 !important;
+    transition: 0.35s ease !important;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* HOVER EFFECT */
+.footer-column ul li a:hover {
+    color: #b8860b !important;
+    transform: translateX(6px) !important;
+    text-shadow: none !important;
+}
+
+/* SOCIAL ICONS CONTAINER */
+.social-links {
+    display: flex !important;
+    gap: 18px !important;
+    margin-top: 25px !important;
+}
+
+/* SOCIAL ICONS */
+.social-icon {
+    width: 58px !important;
+    height: 58px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(
+        135deg,
+        #fffaf2,
+        #f3e5cb
+    ) !important;
+    border: 1px solid rgba(212, 175, 55, 0.45) !important;
+    color: #9c6a12 !important;
+    transition: 0.4s ease !important;
+    box-shadow: none !important;
+    text-decoration: none;
+}
+
+/* ICON HOVER EFFECT */
+.social-icon:hover {
+    transform: translateY(-8px) scale(1.08) !important;
+    background: linear-gradient(
+        135deg,
+        #d4af37,
+        #f5d97b
+    ) !important;
+    color: #1a1300 !important;
+    box-shadow: none !important;
+}
+
+.social-icon svg {
+    width: 22px !important;
+    height: 22px !important;
+    fill: currentColor;
+}
+
+/* COPYRIGHT */
+.footer-bottom {
+    margin-top: 45px !important; /* Reduced by 20% x2 */
+    padding-top: 16px !important; /* Reduced by 20% x2 */
+    border-top: 1px solid rgba(212, 175, 55, 0.18) !important;
+    text-align: center !important;
+}
+
+.footer-bottom p {
+    color: #5f5142 !important;
+    font-size: 15px !important;
+    letter-spacing: 1px;
+}
+
+/* Responsive Grid Adapters */
+@media (max-width: 1024px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+    }
+    
+    .footer-brand {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-section {
+        padding: 38px 20px 19px !important; /* Reduced by 20% x2 */
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .footer-brand {
+        grid-column: span 1;
+    }
+}
+
+/* ORIGINAL FACEBOOK LOGO OVERRIDES */
+.facebook-icon-btn {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #FFFFFF !important; /* Premium clean white background */
+    border: 1px solid rgba(0, 0, 0, 0.08) !important; /* Premium clean neutral border, avoiding any gold footer template clash */
+    transition: 0.4s ease !important;
+    box-shadow: none !important;
+    text-decoration: none;
+    overflow: hidden !important;
+    padding: 0 !important;
+}
+
+.facebook-icon-btn:hover {
+    transform: translateY(-4px) scale(1.06) !important;
+    background: #FFFFFF !important; /* Keep clean white background to preserve PNG icon */
+    border-color: #1877F2 !important; /* Switch border to official Facebook blue */
+    box-shadow: none !important; /* Elegant Facebook blue hover glow */
+}
+
+.facebook-logo-img {
+    width: 52% !important;
+    height: 52% !important;
+    object-fit: contain !important;
+    transition: transform 0.4s ease !important;
+}
+
+.facebook-icon-btn:hover .facebook-logo-img {
+    transform: scale(1.08) !important;
+}
+
+/* ORIGINAL INSTAGRAM LOGO OVERRIDES */
+.instagram-icon-btn {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #FFFFFF !important; /* Premium clean white background */
+    border: 1px solid rgba(0, 0, 0, 0.08) !important; /* Premium clean neutral border, avoiding any gold footer template clash */
+    transition: 0.4s ease !important;
+    box-shadow: none !important;
+    text-decoration: none;
+    overflow: hidden !important;
+    padding: 0 !important;
+}
+
+.instagram-icon-btn:hover {
+    transform: translateY(-4px) scale(1.06) !important;
+    background: #FFFFFF !important; /* Keep clean white background to preserve PNG icon */
+    border-color: #E1306C !important; /* Switch border to official Instagram magenta */
+    box-shadow: none !important; /* Elegant Instagram pink hover glow */
+}
+
+.instagram-logo-img {
+    width: 52% !important;
+    height: 52% !important;
+    object-fit: contain !important;
+    transition: transform 0.4s ease !important;
+}
+
+.instagram-icon-btn:hover .instagram-logo-img {
+    transform: scale(1.08) !important;
+}
+
+/* ORIGINAL YOUTUBE LOGO */
+.youtube-icon-btn {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    transition: 0.4s ease !important;
+    box-shadow: none !important;
+    text-decoration: none;
+    overflow: hidden !important;
+    padding: 0 !important;
+}
+
+.youtube-icon-btn:hover {
+    transform: translateY(-4px) scale(1.06) !important;
+    background: #FFFFFF !important;
+    border-color: #FF0000 !important;
+    box-shadow: none !important;
+}
+
+.youtube-logo-img {
+    width: 52% !important;
+    height: 52% !important;
+    object-fit: contain !important;
+    transition: transform 0.4s ease !important;
+}
+
+.youtube-icon-btn:hover .youtube-logo-img {
+    transform: scale(1.08) !important;
+}
+
+/* ORIGINAL X (TWITTER) LOGO */
+.x-icon-btn {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    transition: 0.4s ease !important;
+    box-shadow: none !important;
+    text-decoration: none;
+    overflow: hidden !important;
+    padding: 0 !important;
+}
+
+.x-icon-btn:hover {
+    transform: translateY(-4px) scale(1.06) !important;
+    background: #FFFFFF !important;
+    border-color: #000000 !important;
+    box-shadow: none !important;
+}
+
+.x-logo-img {
+    width: 52% !important;
+    height: 52% !important;
+    object-fit: contain !important;
+    transition: transform 0.4s ease !important;
+}
+
+.x-icon-btn:hover .x-logo-img {
+    transform: scale(1.08) !important;
+}
+
+/* ORIGINAL LINKEDIN LOGO */
+.linkedin-icon-btn {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    transition: 0.4s ease !important;
+    box-shadow: none !important;
+    text-decoration: none;
+    overflow: hidden !important;
+    padding: 0 !important;
+}
+
+.linkedin-icon-btn:hover {
+    transform: translateY(-4px) scale(1.06) !important;
+    background: #FFFFFF !important;
+    border-color: #0077B5 !important;
+    box-shadow: none !important;
+}
+
+.linkedin-logo-img {
+    width: 52% !important;
+    height: 52% !important;
+    object-fit: contain !important;
+    transition: transform 0.4s ease !important;
+}
+
+.linkedin-icon-btn:hover .linkedin-logo-img {
+    transform: scale(1.08) !important;
+}
+
+/* ORIGINAL THREADS LOGO */
+.threads-icon-btn {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    transition: 0.4s ease !important;
+    box-shadow: none !important;
+    text-decoration: none;
+    overflow: hidden !important;
+    padding: 0 !important;
+}
+
+.threads-icon-btn:hover {
+    transform: translateY(-4px) scale(1.06) !important;
+    background: #FFFFFF !important;
+    border-color: #000000 !important;
+    box-shadow: none !important;
+}
+
+.threads-logo-img {
+    width: 52% !important;
+    height: 52% !important;
+    object-fit: contain !important;
+    transition: transform 0.4s ease !important;
+}
+
+.threads-icon-btn:hover .threads-logo-img {
+    transform: scale(1.08) !important;
+}
+
+/* ORIGINAL DISCORD LOGO */
+.discord-icon-btn {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    transition: 0.4s ease !important;
+    box-shadow: none !important;
+    text-decoration: none;
+    overflow: hidden !important;
+    padding: 0 !important;
+}
+
+.discord-icon-btn:hover {
+    transform: translateY(-4px) scale(1.06) !important;
+    background: #FFFFFF !important;
+    border-color: #5865F2 !important;
+    box-shadow: none !important;
+}
+
+.discord-logo-img {
+    width: 52% !important;
+    height: 52% !important;
+    object-fit: contain !important;
+    transition: transform 0.4s ease !important;
+}
+
+.discord-icon-btn:hover .discord-logo-img {
+    transform: scale(1.08) !important;
+}
+
+.footer-follow .social-links {
+    margin-top: 10px !important;
+    gap: 8px !important;
+    flex-wrap: wrap;
+}
+
+.footer-columns {
+    display: grid;
+}
+
+@media (max-width: 1024px) {
+    .footer-columns {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .footer-follow {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-columns {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ═══════════════════════════════════
+   FOOTER HEIGHT OVERRIDE — FINAL
+   20% reduction — last rule wins
+   ═══════════════════════════════════ */
+footer.footer-section {
+    padding-top: 46px !important;
+    padding-bottom: 20px !important;
+}
+
+footer.footer-section .footer-grid {
+    margin-bottom: 30px !important;
+}
+
+footer.footer-section .footer-bottom {
+    margin-top: 36px !important;
+    padding-top: 14px !important;
+}
+
+@media (max-width: 768px) {
+    footer.footer-section {
+        padding-top: 32px !important;
+        padding-bottom: 16px !important;
+    }
+}
+
