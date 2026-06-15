@@ -780,11 +780,15 @@
 @media (max-width: 768px) {
     .news-hero {
         min-height: 60vh;
-        padding-top: 80px;
+        padding-top: 100px;
+    }
+    
+    .news-hero .hero-overlay {
+        background: rgba(5, 3, 8, 0.6) !important;
     }
     
     .news-main-title {
-        font-size: 2.8rem;
+        font-size: 2.5rem;
     }
     
     .news-grid {

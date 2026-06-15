@@ -983,7 +983,11 @@
 @media (max-width: 650px) {
     .careers-hero {
         min-height: 70vh;
-        padding-top: 80px;
+        padding-top: 100px;
+    }
+    
+    .careers-hero .hero-overlay {
+        background: rgba(5, 3, 8, 0.6) !important;
     }
     
     .hero-content {

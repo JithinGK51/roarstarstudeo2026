@@ -23,7 +23,7 @@
     border: none;
     border-bottom: 1px solid transparent;
     box-shadow: none;
-    overflow: hidden;
+    overflow: visible;
     transition:
         padding 0.4s ease,
         background 0.55s ease,
@@ -195,7 +195,7 @@
     flex-direction: column;
     gap: 6px;
     box-shadow: var(--soft-shadow);
-    z-index: 1000;
+    z-index: 1010;
 }
 
 .mobile-menu.open {

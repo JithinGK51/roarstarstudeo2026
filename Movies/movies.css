@@ -237,6 +237,23 @@
         min-height: auto;
     }
 
+    .hero-content-left {
+        max-width: 100% !important;
+        text-align: center !important;
+        align-items: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .hero-buttons {
+        justify-content: center !important;
+    }
+
+    .hero-vignette-overlay {
+        background: rgba(0, 0, 0, 0.55) !important;
+        z-index: 1;
+    }
+
     .hero-features-bar {
         position: relative;
         bottom: auto;
